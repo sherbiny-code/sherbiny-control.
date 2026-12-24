@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220"><title>Sherbiny Control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1220;color:#f4f7fb;font-family:Cairo,sans-serif}.wrap{width:min(900px,92%);margin:auto}.top,footer{padding:20px 0;border-bottom:1px solid #26364e}.brand{font-weight:800;font-size:24px}.brand span{color:#52e0c4}main{padding:35px 0}.panel{background:#121e31;border:1px solid #26364e;border-radius:18px;padding:22px;margin:14px 0}.auth{max-width:470px;margin:20px auto}h1{font-size:30px;margin:5px 0}h2{margin:0}.muted{color:#aab7c9}label{display:block;margin:13px 0 5px}input{width:100%;padding:13px;border:1px solid #34445e;border-radius:10px;background:#0b1728;color:white;font:inherit}button{padding:11px 17px;border:0;border-radius:10px;background:#52e0c4;color:#07171a;font:inherit;font-weight:800;cursor:pointer;margin:5px 3px 0 0}.secondary{background:#1c2b43;color:white;border:1px solid #34445e}.full{width:100%;margin-top:17px}.hidden{display:none!important}.msg{color:#ff8792;min-height:25px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wide{grid-column:1/-1}.notice{background:#302b1b;border:1px solid #6b5c32;color:#f3dfa1;padding:12px;border-radius:10px;margin:15px 0}.timer{font-size:38px;color:#52e0c4;text-align:center;direction:ltr}.row{display:flex;gap:8px;flex-wrap:wrap}.row input{flex:1;min-width:120px}.task{display:flex;justify-content:space-between;border-bottom:1px solid #34445e;padding:8px 0}.status{color:#52e0c4}.danger{background:#492b35;color:white}@media(max-width:650px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+</style></head>
+<body><header class="top"><div class="wrap brand">Sherbiny <span>Control</span></div></header>
+<main class="wrap">
+<section id="authView" class="panel auth"><p class="muted">مساحتك لتنظيم الوقت</p><h1 id="authTitle">تسجيل الدخول</h1><p class="muted" id="authHint">ادخل إلى حسابك للمتابعة.</p>
+<form id="authForm"><label>البريد الإلكتروني</label><input id="email" type="email" required autocomplete="email" placeholder="name@gmail.com"><label>كلمة المرور</label><input id="password" type="password" required minlength="6" placeholder="6 أحرف على الأقل"><button class="full" id="submitAuth">دخول</button></form>
+<button class="secondary" id="showRegister" type="button">إنشاء حساب</button><button class="secondary" id="resetPassword" type="button">نسيت كلمة المرور؟</button><p id="authMsg" class="msg"></p></section>
+<section id="dashboard" class="hidden"><div class="row" style="justify-content:space-between"><div><p class="muted">لوحة التحكم</p><h1>أهلًا بك 👋</h1><span id="userEmail" class="muted"></span></div><button id="logout" class="secondary">تسجيل الخروج</button></div>
+<div class="notice">حالة الإشراف هنا محاكاة داخل الموقع فقط؛ لا تغيّر إعدادات الرقابة الأبوية على الجهاز ولا ترسل تقارير عنها.</div>
+<div class="grid"><article class="panel"><h2>حالة المحاكاة</h2><p id="simStatus" class="status">● المحاكاة مفعّلة</p><button id="toggleSim" class="secondary">تغيير حالة المحاكاة</button></article>
+<article class="panel"><h2>مؤقت التركيز</h2><div id="timer" class="timer">25:00</div><button id="start">بدء</button><button id="pause" class="secondary">إيقاف مؤقت</button><button id="reset" class="secondary">إعادة</button></article>
+<article class="panel wide"><h2>خطة الوقت اليومية</h2><p class="muted">تُحفظ الأنشطة في هذا المتصفح فقط في هذه النسخة.</p><div class="row"><input id="taskName" placeholder="اسم النشاط"><input id="taskTime" type="time"><button id="addTask">إضافة</button></div><div id="tasks"></div></article></div></section>
+</main><footer><div class="wrap muted">Sherbiny Control</div></footer>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+const config={apiKey:"AIzaSyDlnUL0SRKlkW1Z_D1M3j69pgud0lD9-94",authDomain:"sherbiny-control-c78f2.firebaseapp.com",projectId:"sherbiny-control-c78f2",storageBucket:"sherbiny-control-c78f2.firebasestorage.app",messagingSenderId:"341848090147",appId:"1:341848090147:web:feeb2692d8f378dba97396",measurementId:"G-VSLXYR6CDQ"};
+const auth=getAuth(initializeApp(config)),$=id=>document.getElementById(id);let mode="login",seconds=1500,interval=null,sim=true;
+function msg(t){$("authMsg").textContent=t}
+$("showRegister").onclick=()=>{mode=mode==="login"?"register":"login";$("authTitle").textContent=mode==="register"?"إنشاء حساب جديد":"تسجيل الدخول";$("authHint").textContent=mode==="register"?"أنشئ حسابك بالبريد الإلكتروني.":"ادخل إلى حسابك للمتابعة."; $("submitAuth").textContent=mode==="register"?"إنشاء الحساب":"دخول";msg("")};
+$("authForm").onsubmit=async e=>{e.preventDefault();try{const email=$("email").value.trim(),password=$("password").value;if(mode==="register")await createUserWithEmailAndPassword(auth,email,password);else await signInWithEmailAndPassword(auth,email,password)}catch(e){msg(({ "auth/email-already-in-use":"هذا البريد مسجل بالفعل.","auth/invalid-email":"البريد الإلكتروني غير صحيح.","auth/weak-password":"كلمة المرور يجب ألا تقل عن 6 أحرف.","auth/invalid-credential":"البريد أو كلمة المرور غير صحيحة."})[e.code]||"تعذر إتمام العملية. تحقق من الاتصال والإعدادات.")}};
+$("resetPassword").onclick=async()=>{const email=$("email").value.trim();if(!email)return msg("اكتب بريدك الإلكتروني أولًا.");try{await sendPasswordResetEmail(auth,email);msg("تم إرسال رابط استعادة كلمة المرور إلى بريدك.")}catch(e){msg("تعذر إرسال الرابط. تحقق من البريد وحاول مجددًا.")}};
+$("logout").onclick=()=>signOut(auth);onAuthStateChanged(auth,user=>{$("authView").classList.toggle("hidden",!!user);$("dashboard").classList.toggle("hidden",!user);if(user){$("userEmail").textContent=user.email;drawTasks()}});
+$("toggleSim").onclick=()=>{sim=!sim;$("simStatus").textContent=sim?"● المحاكاة مفعّلة":"● المحاكاة متوقفة";$("simStatus").style.color=sim?"#52e0c4":"#ff8792"};
+function showTimer(){$("timer").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")}
+$("start").onclick=()=>{if(!interval)interval=setInterval(()=>{if(seconds>0){seconds--;showTimer()}else{clearInterval(interval);interval=null}},1000)};
+$("pause").onclick=()=>{clearInterval(interval);interval=null};$("reset").onclick=()=>{clearInterval(interval);interval=null;seconds=1500;showTimer()};
+const key="sherbiny-control-tasks";function list(){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch{return []}}
+function drawTasks(){$("tasks").innerHTML="";list().sort((a,b)=>a.time.localeCompare(b.time)).forEach((t,i)=>{const d=document.createElement("div");d.className="task";const s=document.createElement("span");s.textContent=t.time+" — "+t.name;const b=document.createElement("button");b.className="danger";b.textContent="حذف";b.onclick=()=>{const a=list();a.splice(i,1);localStorage.setItem(key,JSON.stringify(a));drawTasks()};d.append(s,b);$("tasks").append(d)})}
+$("addTask").onclick=()=>{const name=$("taskName").value.trim(),time=$("taskTime").value;if(!name||!time)return alert("اكتب النشاط وحدد وقته.");const a=list();a.push({name,time});localStorage.setItem(key,JSON.stringify(a));$("taskName").value="";drawTasks()};showTimer();
+</script></body></html>
