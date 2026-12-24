@@ -1,1 +1,15 @@
-{"name":"Sherbiny Code","short_name":"Sherbiny Code","lang":"ar","dir":"rtl","start_url":"./","scope":"./","display":"standalone","background_color":"#09111f","theme_color":"#09111f"}
+
+{
+  "name": "Sherbiny Code - منصة تعلم البرمجة",
+  "short_name": "Sherbiny Code",
+  "description": "منصة تعلم البرمجة ومحرر الأكواد",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#09111f",
+  "theme_color": "#09111f",
+  "prefer_related_applications": false
+}
