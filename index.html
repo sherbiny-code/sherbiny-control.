@@ -1,1286 +1,339 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#09111f">
+<meta name="description" content="Sherbiny Code - منصة تعلم البرمجة ومحرر الأكواد">
 <title>Sherbiny Code</title>
-
-<link rel="manifest" href="manifest.json">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fira+Code&display=swap" rel="stylesheet">
-
+<link rel="manifest" href="./manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg:#09111f;
-  --p:#14243a;
-  --line:#293c56;
-  --t:#f4f7fb;
-  --m:#55e2c5;
-  --mut:#a8b6ca;
-}
+:root{--bg:#09111f;--p:#14243a;--line:#293c56;--t:#f4f7fb;--m:#55e2c5;--mut:#a8b6ca;--danger:#ff8995}
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--t);
-  font-family:Cairo,sans-serif;
-}
+body{margin:0;background:var(--bg);color:var(--t);font-family:Cairo,sans-serif}
 .wrap{width:min(1100px,94%);margin:auto}
-header{
-  padding:15px 0;border-bottom:1px solid var(--line);
-  position:sticky;top:0;z-index:10;background:#09111fee;
-}
+header{padding:14px 0;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:#09111ff2;backdrop-filter:blur(12px)}
 .logo{font-size:24px;font-weight:800;direction:ltr}
 .logo b,h1 span{color:var(--m)}
-main{padding:25px 0;min-height:75vh}
-.card{
-  background:var(--p);border:1px solid var(--line);
-  border-radius:16px;padding:18px;margin:12px 0;
-}
+main{padding:22px 0;min-height:78vh}
+.card{background:var(--p);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}
 .muted{color:var(--mut)}
-button{
-  font:inherit;cursor:pointer;border:0;border-radius:9px;
-  padding:10px 15px;background:var(--m);
-  color:#061718;font-weight:800;margin:4px;
-}
+button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:10px 15px;background:var(--m);color:#061718;font-weight:800;margin:4px}
 button:disabled{opacity:.5;cursor:not-allowed}
 .alt{background:#20334e;color:white;border:1px solid var(--line)}
-input{
-  width:100%;padding:12px;border:1px solid var(--line);
-  border-radius:9px;background:#091525;color:white;
-  font:inherit;margin:5px 0 12px;
-}
+input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:#091525;color:white;font:inherit;margin:5px 0 12px}
 .auth{max-width:440px;margin:30px auto}
 .hidden{display:none!important}
-.msg{color:#ff9aa3;min-height:24px}
-.success{color:var(--m)}
+.msg{color:var(--danger);min-height:24px}
+.success{color:var(--m);min-height:22px}
 .layout{display:grid;grid-template-columns:210px 1fr;gap:14px}
-.side button{
-  display:block;width:100%;text-align:right;
-  background:transparent;color:var(--mut);
-}
+.side button{display:block;width:100%;text-align:right;background:transparent;color:var(--mut)}
 .side button.active{background:#20334e;color:var(--m)}
 .page{display:none}
 .page.active{display:block}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.tile{
-  background:#102038;border:1px solid var(--line);
-  border-radius:13px;padding:15px;
-}
+.tile{background:#102038;border:1px solid var(--line);border-radius:13px;padding:15px}
 .tile p{color:var(--mut);font-size:13px}
 .editor{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.editorbox{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.editorbox{border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
 .editorbox b{display:block;padding:8px;background:#20334e}
-.editorbox textarea{
-  width:100%;height:220px;background:#071321;
-  color:#d7f5ec;border:0;padding:12px;direction:ltr;
-  text-align:left;font:13px/1.6 'Fira Code',monospace;
-  resize:vertical;
-}
-.editorbox iframe{
-  width:100%;height:220px;border:0;background:white;
-}
-.lesson{
-  padding:12px;border:1px solid var(--line);
-  border-radius:10px;margin:8px 0;
-  display:flex;justify-content:space-between;
-  align-items:center;gap:10px;
-}
+.editorbox textarea{width:100%;height:220px;background:#071321;color:#d7f5ec;border:0;padding:12px;direction:ltr;text-align:left;font:13px/1.6 'Fira Code',monospace;resize:vertical}
+.editorbox iframe{width:100%;height:220px;border:0;background:white}
+.lesson{padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .progress{color:var(--m)}
-footer{
-  text-align:center;color:var(--mut);padding:20px;
-  border-top:1px solid var(--line);
-}
-.status{
-  display:inline-block;padding:5px 10px;border-radius:8px;
-  background:#20334e;color:var(--m);font-size:12px;
-}
-
-/* نظام الدروس الجديد */
-.lesson-content{
-  margin-top:20px;padding:20px;background:#0c1a2c;
-  border:1px solid var(--line);border-radius:14px;
-  line-height:2;
-}
+footer{text-align:center;color:var(--mut);padding:20px;border-top:1px solid var(--line)}
+.status{display:inline-block;padding:5px 10px;border-radius:8px;background:#20334e;color:var(--m);font-size:12px}
+.lesson-content{margin-top:12px;padding:18px;background:#0c1a2c;border:1px solid var(--line);border-radius:14px;line-height:2}
 .lesson-content h2,.lesson-content h3{color:var(--m)}
-.lesson-content pre{
-  direction:ltr;text-align:left;white-space:pre-wrap;
-  overflow:auto;background:#050d18;color:#b8f5df;
-  border:1px solid var(--line);border-radius:10px;
-  padding:14px;font:13px/1.8 'Fira Code',monospace;
-}
+.lesson-content pre{direction:ltr;text-align:left;white-space:pre-wrap;overflow:auto;background:#050d18;color:#b8f5df;border:1px solid var(--line);border-radius:10px;padding:14px;font:13px/1.8 'Fira Code',monospace}
 .lesson-content ul{padding-right:25px}
 .lesson-content .editor{margin-top:15px}
-.lesson-content textarea{
-  width:100%;min-height:150px;background:#050d18;
-  color:#b8f5df;direction:ltr;text-align:left;
-  padding:12px;border:1px solid var(--line);
-  border-radius:9px;font:13px/1.7 'Fira Code',monospace;
-}
-.lesson-content iframe{
-  width:100%;height:220px;background:white;
-  border:0;border-radius:9px;
-}
-.lesson-actions{
-  display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;
-}
-.tip{
-  background:#142c3c;padding:12px;
-  border-right:4px solid var(--m);border-radius:8px;
-}
-@media(max-width:700px){
-  .layout{grid-template-columns:1fr}
-  .side{display:flex;overflow:auto}
-  .side button{white-space:nowrap;width:auto}
-  .grid{grid-template-columns:1fr}
-  .editor{grid-template-columns:1fr}
-  .lesson{align-items:flex-start}
-}
+.lesson-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tip{background:#142c3c;padding:12px;border-right:4px solid var(--m);border-radius:8px}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.backrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.small{font-size:13px}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.side{display:flex;overflow:auto;padding:8px}.side button{white-space:nowrap;width:auto}.grid{grid-template-columns:1fr}.editor{grid-template-columns:1fr}.lesson{align-items:flex-start}.logo{font-size:21px}}
 </style>
 </head>
-
 <body>
-
-<header>
-  <div class="wrap logo">SHERBINY <b>CODE</b></div>
-</header>
-
+<header><div class="wrap logo">SHERBINY <b>CODE</b></div></header>
 <main class="wrap">
-
-<!-- تسجيل الدخول -->
 <section id="auth" class="card auth">
   <h1>أهلاً بك في <span>Sherbiny Code</span></h1>
   <p class="muted">منصة تعلم البرمجة وكتابة الأكواد وإنشاء المشاريع.</p>
-
   <form id="form">
-    <label>البريد الإلكتروني</label>
-    <input id="email" type="email" required placeholder="name@gmail.com">
-
-    <label>كلمة المرور</label>
-    <input id="pass" type="password" minlength="6" required placeholder="6 أحرف على الأقل">
-
+    <label for="email">البريد الإلكتروني</label><input id="email" type="email" required placeholder="name@gmail.com" autocomplete="email">
+    <label for="pass">كلمة المرور</label><input id="pass" type="password" minlength="6" required placeholder="6 أحرف على الأقل" autocomplete="current-password">
     <button id="submit" type="submit">تسجيل الدخول</button>
   </form>
-
-  <button class="alt" id="register">إنشاء حساب</button>
-  <button class="alt" id="google">الدخول باستخدام Google</button>
-  <button class="alt" id="reset">نسيت كلمة المرور؟</button>
-
-  <p id="authmsg" class="msg"></p>
+  <button class="alt" id="register" type="button">إنشاء حساب</button>
+  <button class="alt" id="google" type="button">الدخول باستخدام Google</button>
+  <button class="alt" id="reset" type="button">نسيت كلمة المرور؟</button>
+  <p id="authmsg" class="msg" role="status"></p>
 </section>
 
-<!-- التطبيق -->
 <section id="app" class="hidden">
-
   <div class="card">
-    <h1>اتعلم. اكتب. <span>ابنِ مشاريعك.</span></h1>
-    <p class="muted">مرحباً بك في منصة Sherbiny Code.</p>
-    <span id="who" class="muted"></span>
-    <span class="status">متصل بقاعدة البيانات</span>
-    <button class="alt" id="logout">تسجيل الخروج</button>
+    <div class="backrow">
+      <div><h1>اتعلم. اكتب. <span>ابنِ مشاريعك.</span></h1><p class="muted">مرحباً بك في منصة Sherbiny Code.</p><span id="who" class="muted"></span></div>
+      <div class="toolbar"><span id="connection" class="status">جارٍ فحص الاتصال...</span><button class="alt" id="logout">تسجيل الخروج</button></div>
+    </div>
   </div>
-
   <div class="layout">
-
     <aside class="card side">
       <button class="active" data-page="home">الرئيسية</button>
       <button data-page="learn">الدروس</button>
       <button data-page="editor">محرر الأكواد</button>
       <button data-page="projects">مشاريعي</button>
     </aside>
-
     <div>
-
-      <!-- الرئيسية -->
       <section id="home" class="page active">
-
         <div class="grid">
-
-          <article class="tile">
-            🌐
-            <h3>HTML</h3>
-            <p>تعلم بناء صفحات ومواقع الإنترنت.</p>
-            <button data-course="html">ابدأ التعلم</button>
-          </article>
-
-          <article class="tile">
-            🎨
-            <h3>CSS</h3>
-            <p>تعلم الألوان والتنسيق والتصميم.</p>
-            <button data-course="css">ابدأ التعلم</button>
-          </article>
-
-          <article class="tile">
-            ⚡
-            <h3>JavaScript</h3>
-            <p>تعلم البرمجة والتفاعل.</p>
-            <button data-course="js">ابدأ التعلم</button>
-          </article>
-
+          <article class="tile">🌐<h3>HTML</h3><p>تعلم بناء صفحات ومواقع الإنترنت.</p><button data-course="html">ابدأ التعلم</button></article>
+          <article class="tile">🎨<h3>CSS</h3><p>تعلم الألوان والتنسيق والتصميم.</p><button data-course="css">ابدأ التعلم</button></article>
+          <article class="tile">⚡<h3>JavaScript</h3><p>تعلم البرمجة والتفاعل.</p><button data-course="js">ابدأ التعلم</button></article>
         </div>
-
-        <div class="card">
-          <h3>تقدمك في التعلم</h3>
-          <p class="progress" id="progress">0 دروس مكتملة</p>
-          <p class="muted">يتم حفظ تقدمك في حسابك على Firebase.</p>
-        </div>
-
-        <div class="card">
-          <h3>مشاريعك</h3>
-          <p class="muted">احفظ مشاريعك وافتحها من أي جهاز.</p>
-          <button onclick="goPage('editor')">افتح محرر الأكواد</button>
-        </div>
-
+        <div class="card"><h3>تقدمك في التعلم</h3><p class="progress" id="progress">0 دروس مكتملة</p><p class="muted small">يُحفظ التقدم على الجهاز، وتتم مزامنته مع Firebase عند توفر الإنترنت.</p></div>
+        <div class="card"><h3>آخر درس</h3><p id="lastLesson" class="muted">لم تفتح أي درس بعد.</p><button id="continueLesson">متابعة التعلم</button></div>
+        <div class="card"><h3>مشاريعك</h3><p class="muted">احفظ مشاريعك على الجهاز، ومزامنتها سحابياً عند تسجيل الدخول والاتصال بالإنترنت.</p><button onclick="goPage('editor')">افتح محرر الأكواد</button></div>
       </section>
 
-      <!-- الدروس -->
       <section id="learn" class="page card">
-        <h2>مسارات التعلم</h2>
-        <p class="muted">اختر درساً وابدأ رحلتك في البرمجة.</p>
+        <h2>مسارات التعلم</h2><p class="muted">اختر درساً. كل درس يفتح في صفحة مستقلة داخل التطبيق.</p>
         <div id="lessons"></div>
+      </section>
+
+      <section id="lessonPage" class="page card">
+        <div class="backrow"><button class="alt" id="backLessons">← العودة للدروس</button><span class="status" id="lessonCourse"></span></div>
         <div id="lessonbody"></div>
       </section>
 
-      <!-- المحرر -->
       <section id="editor" class="page card">
-        <h2>محرر الأكواد</h2>
-        <p class="muted">اكتب الكود وشاهد النتيجة مباشرة.</p>
-
-        <button id="run">▶ تشغيل</button>
-        <button class="alt" id="sample">مثال جاهز</button>
-
+        <h2>محرر الأكواد</h2><p class="muted">اكتب الكود وشاهد النتيجة مباشرة.</p>
+        <button id="run">▶ تشغيل</button><button class="alt" id="sample">مثال جاهز</button>
         <div class="editor">
-
-          <div class="editorbox">
-            <b>HTML</b>
-            <textarea id="hc" spellcheck="false"><h1>مرحباً يا عالم!</h1>
+          <div class="editorbox"><b>HTML</b><textarea id="hc" spellcheck="false"><h1>مرحباً يا عالم!</h1>
 <p>أول مشروع لي في Sherbiny Code.</p>
-<button onclick="document.querySelector('p').textContent='أحسنت! الزر يعمل'">اضغط هنا</button></textarea>
-          </div>
-
-          <div class="editorbox">
-            <b>CSS</b>
-            <textarea id="cc" spellcheck="false">body{
-  text-align:center;
-  font-family:Arial;
-  padding:30px;
-  background:#eef8f6;
-}
-h1{color:#087f72}</textarea>
-          </div>
-
-          <div class="editorbox">
-            <b>JavaScript</b>
-            <textarea id="jc" spellcheck="false">console.log("Hello Sherbiny Code");</textarea>
-          </div>
-
-          <div class="editorbox">
-            <b>المعاينة</b>
-            <iframe id="preview" sandbox="allow-scripts" title="معاينة الكود"></iframe>
-          </div>
-
+<button onclick="document.querySelector('p').textContent='أحسنت! الزر يعمل'">اضغط هنا</button></textarea></div>
+          <div class="editorbox"><b>CSS</b><textarea id="cc" spellcheck="false">body{text-align:center;font-family:Arial;padding:30px;background:#eef8f6}
+h1{color:#087f72}</textarea></div>
+          <div class="editorbox"><b>JavaScript</b><textarea id="jc" spellcheck="false">console.log("Hello Sherbiny Code");</textarea></div>
+          <div class="editorbox"><b>المعاينة</b><iframe id="preview" sandbox="allow-scripts" title="معاينة الكود"></iframe></div>
         </div>
-
-        <p class="muted">يمكنك تجربة الأكواد دون التأثير على ملفات جهازك.</p>
+        <p class="muted small">المعاينة تعمل محلياً داخل التطبيق.</p>
       </section>
 
-      <!-- المشاريع -->
       <section id="projects" class="page card">
-        <h2>مشاريعي</h2>
-        <p class="muted">جميع المشاريع التالية محفوظة في حسابك.</p>
-
-        <label>اسم المشروع</label>
-        <input id="pname" placeholder="مشروعي الأول">
-
-        <button id="save">☁ حفظ المشروع</button>
-        <button class="alt" id="download">تحميل HTML</button>
-
-        <p id="pmsg" class="success"></p>
-        <div id="saved"></div>
+        <h2>مشاريعي</h2><p class="muted">المشاريع المحفوظة على هذا الجهاز وحسابك.</p>
+        <label for="pname">اسم المشروع</label><input id="pname" placeholder="مشروعي الأول">
+        <button id="save">حفظ المشروع</button><button class="alt" id="download">تحميل HTML</button>
+        <p id="pmsg" class="success"></p><div id="saved"></div>
       </section>
-
     </div>
   </div>
 </section>
-
 </main>
-
-<footer>
-  Sherbiny Code © 2026
-  <p>منصة تعلم البرمجة وصناعة المستقبل</p>
-</footer>
+<footer>Sherbiny Code © 2026<p>منصة تعلم البرمجة وصناعة المستقبل</p></footer>
 
 <script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,onAuthStateChanged,signOut,GoogleAuthProvider,signInWithPopup} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {getDatabase,ref,get,set} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 
-// ======================================
-// 1. Firebase - الإعدادات الأصلية
-// ======================================
-
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-
-import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  sendPasswordResetEmail,
-  onAuthStateChanged,
-  signOut,
-  GoogleAuthProvider,
-  signInWithPopup
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
-import {
-  getDatabase,
-  ref,
-  get,
-  set
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
-
-const cfg = {
-  apiKey:"AIzaSyDlnUL0SRKlkW1Z_D1M3j69pgud0lD9-94",
-  authDomain:"sherbiny-control-c78f2.firebaseapp.com",
-  databaseURL:"https://sherbiny-control-c78f2-default-rtdb.firebaseio.com",
-  projectId:"sherbiny-control-c78f2",
-  storageBucket:"sherbiny-control-c78f2.firebasestorage.app",
-  messagingSenderId:"341848090147",
-  appId:"1:341848090147:web:feeb2692d8f378dba97396",
-  measurementId:"G-VSLXYR6CDQ"
+const cfg={
+ apiKey:"AIzaSyDlnUL0SRKlkW1Z_D1M3j69pgud0lD9-94",
+ authDomain:"sherbiny-control-c78f2.firebaseapp.com",
+ databaseURL:"https://sherbiny-control-c78f2-default-rtdb.firebaseio.com",
+ projectId:"sherbiny-control-c78f2",
+ storageBucket:"sherbiny-control-c78f2.firebasestorage.app",
+ messagingSenderId:"341848090147",
+ appId:"1:341848090147:web:feeb2692d8f378dba97396",
+ measurementId:"G-VSLXYR6CDQ"
 };
-
-const appFirebase = initializeApp(cfg);
-const auth = getAuth(appFirebase);
-const db = getDatabase(appFirebase);
-const googleProvider = new GoogleAuthProvider();
-
-// ======================================
-// 2. المتغيرات
-// ======================================
-
-let mode = "login";
-let currentUser = null;
-let completed = [];
-let savedProjects = [];
-let activeLesson = null;
-
-const $ = id => document.getElementById(id);
-
-const msg = text => {
-  $("authmsg").textContent = text;
-};
-
-// ======================================
-// 3. قاعدة البيانات
-// ======================================
-
-function userPath(path) {
-  if (!currentUser) {
-    throw new Error("يجب تسجيل الدخول أولاً");
-  }
-  return "users/" + currentUser.uid + "/" + path;
-}
-
-async function readData(path) {
-  const snapshot = await get(ref(db,userPath(path)));
-  return snapshot.exists() ? snapshot.val() : null;
-}
-
-async function writeData(path,value) {
-  if (!currentUser) {
-    throw new Error("المستخدم غير مسجل");
-  }
-  await set(ref(db,userPath(path)),value);
-}
-
-// ======================================
-// 4. استيراد البيانات القديمة
-// ======================================
-
-async function migrateOldData() {
-
-  const oldProjects = JSON.parse(
-    localStorage.getItem("scprojects") || "[]"
-  );
-
-  const oldCompleted = JSON.parse(
-    localStorage.getItem("scdone") || "[]"
-  );
-
-  const cloudProjects = await readData("projects");
-  const cloudCompleted = await readData("completed");
-
-  if (!cloudProjects && oldProjects.length) {
-    const imported = {};
-
-    oldProjects.forEach((project,index) => {
-      imported["old_" + index + "_" + Date.now()] = project;
-    });
-
-    await writeData("projects",imported);
-  }
-
-  if (!cloudCompleted && oldCompleted.length) {
-    const imported = {};
-
-    oldCompleted.forEach(id => {
-      imported[id] = true;
-    });
-
-    await writeData("completed",imported);
-  }
-}
-
-// ======================================
-// 5. تسجيل الدخول
-// ======================================
-
-$("register").onclick = () => {
-
-  mode = mode === "login" ? "register" : "login";
-
-  $("submit").textContent =
-    mode === "register" ? "إنشاء الحساب" : "تسجيل الدخول";
-
-  $("register").textContent =
-    mode === "register" ? "العودة لتسجيل الدخول" : "إنشاء حساب";
-};
-
-$("form").onsubmit = async e => {
-
-  e.preventDefault();
-  msg("جارٍ تنفيذ العملية...");
-
-  try {
-
-    const email = $("email").value.trim();
-    const password = $("pass").value;
-
-    if (mode === "register") {
-      await createUserWithEmailAndPassword(auth,email,password);
-    } else {
-      await signInWithEmailAndPassword(auth,email,password);
-    }
-
-  } catch(error) {
-
-    const errors = {
-      "auth/email-already-in-use":"هذا البريد مسجل بالفعل.",
-      "auth/invalid-credential":"البريد أو كلمة المرور غير صحيحة.",
-      "auth/weak-password":"كلمة المرور يجب أن تكون 6 أحرف على الأقل.",
-      "auth/invalid-email":"البريد الإلكتروني غير صحيح.",
-      "auth/network-request-failed":"تحقق من اتصال الإنترنت."
-    };
-
-    msg(errors[error.code] || "تعذر تسجيل الدخول: " + error.message);
-  }
-};
-
-// ======================================
-// 6. تسجيل الدخول بجوجل
-// ======================================
-
-$("google").onclick = async () => {
-
-  msg("جارٍ تسجيل الدخول بجوجل...");
-
-  try {
-    await signInWithPopup(auth,googleProvider);
-  } catch(error) {
-    msg("تعذر الدخول بجوجل. تحقق من إعدادات Google في Firebase. " + error.message);
-  }
-};
-
-// ======================================
-// 7. استعادة كلمة المرور
-// ======================================
-
-$("reset").onclick = async () => {
-
-  const email = $("email").value.trim();
-
-  if (!email) {
-    msg("اكتب البريد الإلكتروني أولاً.");
-    return;
-  }
-
-  try {
-    await sendPasswordResetEmail(auth,email);
-    msg("تم إرسال رابط استعادة كلمة المرور إلى بريدك.");
-  } catch(error) {
-    msg("تعذر إرسال الرابط. تحقق من البريد الإلكتروني.");
-  }
-};
-
-// ======================================
-// 8. تسجيل الخروج
-// ======================================
-
-$("logout").onclick = async () => {
-  await signOut(auth);
-};
-
-// ======================================
-// 9. متابعة حالة المستخدم
-// ======================================
-
-onAuthStateChanged(auth,async user => {
-
-  currentUser = user;
-
-  $("auth").classList.toggle("hidden",!!user);
-  $("app").classList.toggle("hidden",!user);
-
-  if (!user) {
-    completed = [];
-    savedProjects = [];
-    activeLesson = null;
-    $("lessons").innerHTML = "";
-    $("lessonbody").innerHTML = "";
-    $("progress").textContent = "0 دروس مكتملة";
-    return;
-  }
-
-  $("who").textContent = user.email || "مستخدم Sherbiny Code";
-  $("authmsg").textContent = "";
-  $("pmsg").textContent = "جارٍ تحميل بياناتك...";
-
-  try {
-
-    await migrateOldData();
-
-    const [progressData,projectsData] = await Promise.all([
-      readData("completed"),
-      readData("projects")
-    ]);
-
-    completed = Object.keys(progressData || {})
-      .filter(key => progressData[key] === true);
-
-    savedProjects = Object.entries(projectsData || {})
-      .map(([id,project]) => ({id,...project}));
-
-    drawLessons();
-    drawProgress();
-    drawProjects();
-
-    $("pmsg").textContent = "";
-
-  } catch(error) {
-
-    console.error(error);
-
-    $("pmsg").textContent =
-      "تعذر تحميل بياناتك. تحقق من إعدادات قاعدة البيانات.";
-  }
-});
-
-// ======================================
-// 10. التنقل بين الصفحات
-// ======================================
-
-function goPage(id) {
-
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.toggle("active",page.id === id);
-  });
-
-  document.querySelectorAll("[data-page]").forEach(button => {
-    button.classList.toggle("active",button.dataset.page === id);
-  });
-
-  if (id === "projects") drawProjects();
-}
-
-window.goPage = goPage;
-
-document.querySelectorAll("[data-page]").forEach(button => {
-  button.onclick = () => goPage(button.dataset.page);
-});
-
-// ======================================
-// 11. محتوى الدروس الجديد
-// ======================================
-
-const data = [
-
-{
-  id:"h1",
-  course:"html",
-  title:"ما هي HTML؟",
-  description:"مقدمة في لغة بناء صفحات الإنترنت.",
-  content:`
-    <h2>ما هي HTML؟ 🌐</h2>
-    <p>
-      HTML اختصار لـ HyperText Markup Language،
-      وتعني لغة ترميز النص التشعبي.
-    </p>
-    <p>
-      هي اللغة الأساسية التي نستخدمها لبناء هيكل صفحات
-      الإنترنت. من خلالها نضيف العناوين والفقرات والصور
-      والروابط والأزرار وغيرها.
-    </p>
-
-    <h3>لماذا نستخدم HTML؟</h3>
-    <ul>
-      <li>إنشاء صفحات المواقع الإلكترونية.</li>
-      <li>إضافة النصوص والعناوين.</li>
-      <li>إضافة الصور والروابط.</li>
-      <li>إنشاء النماذج والأزرار.</li>
-      <li>تنظيم محتوى الموقع.</li>
-    </ul>
-
-    <h3>كيف تعمل HTML؟</h3>
-    <p>
-      تعتمد HTML على وسوم Tags. الوسم يخبر المتصفح
-      بنوع المحتوى الذي يعرضه.
-    </p>
-
-    <h3>ما هي الوسوم والعناصر؟</h3>
-    <p>مثلاً:</p>
-    <pre>&lt;p&gt;مرحباً بك في موقعي&lt;/p&gt;</pre>
-    <p>
-      p هو وسم الفقرة، والنص الموجود بداخله
-      هو محتوى العنصر.
-    </p>
-    <p>
-      معظم العناصر تتكون من وسم بداية ووسم نهاية،
-      مثل p و h1 و div.
-    </p>
-
-    <h3>أول صفحة HTML لك</h3>
-    <pre>&lt;!DOCTYPE html&gt;
-&lt;html lang="ar" dir="rtl"&gt;
-&lt;head&gt;
-  &lt;meta charset="UTF-8"&gt;
-  &lt;title&gt;موقعي الأول&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;h1&gt;مرحباً بالعالم&lt;/h1&gt;
-  &lt;p&gt;أنا أتعلم HTML&lt;/p&gt;
-&lt;/body&gt;
-&lt;/html&gt;</pre>
-
-    <h3>شرح أهم الوسوم</h3>
-    <ul>
-      <li><b>html:</b> يحتوي الصفحة كاملة.</li>
-      <li><b>head:</b> معلومات الصفحة.</li>
-      <li><b>title:</b> عنوان الصفحة في المتصفح.</li>
-      <li><b>body:</b> المحتوى الظاهر للزائر.</li>
-      <li><b>h1:</b> عنوان رئيسي.</li>
-      <li><b>p:</b> فقرة نصية.</li>
-    </ul>
-
-    <div class="tip">
-      💡 معلومة: HTML ليست لغة برمجة تقليدية،
-      بل لغة ترميز تُستخدم لتنظيم محتوى الصفحة.
-    </div>
-
-    <h3>جرّب بنفسك!</h3>
-    <p>
-      غيّر العنوان والنص في المحرر التالي،
-      ثم اضغط تشغيل لمشاهدة النتيجة.
-    </p>
-  `,
-  example:{
-    html:'<h1>مرحباً بك في Sherbiny Code</h1>\n<p>أنا أتعلم تصميم المواقع.</p>\n<button onclick="alert(\'أحسنت!\')">اضغط هنا</button>',
-    css:'body {\n  font-family: Arial;\n  text-align: center;\n  padding: 25px;\n}\nh1 {\n  color: #087f72;\n}',
-    js:'console.log("Hello Sherbiny Code");'
-  }
-},
-
-{
-  id:"h2",
-  course:"html",
-  title:"العناوين والفقرات",
-  description:"تعلم تنظيم النصوص داخل صفحات الويب.",
-  content:`
-    <h2>العناوين والفقرات</h2>
-    <p>تساعدنا العناوين والفقرات على تنظيم محتوى الموقع.</p>
-
-    <h3>العناوين</h3>
-    <p>توجد ستة مستويات للعناوين من h1 إلى h6.</p>
-    <pre>&lt;h1&gt;عنوان رئيسي&lt;/h1&gt;
-&lt;h2&gt;عنوان فرعي&lt;/h2&gt;
-&lt;h3&gt;عنوان أصغر&lt;/h3&gt;</pre>
-
-    <h3>الفقرات</h3>
-    <pre>&lt;p&gt;هذه فقرة داخل صفحة الويب.&lt;/p&gt;</pre>
-
-    <h3>فاصل السطر</h3>
-    <pre>السطر الأول&lt;br&gt;
-السطر الثاني</pre>
-
-    <div class="tip">
-      💡 استخدم h1 للعنوان الرئيسي للصفحة،
-      ونظّم العناوين الفرعية بمستويات مناسبة.
-    </div>
-  `,
-  example:{
-    html:'<h1>مدرستي</h1>\n<h2>قسم البرمجة</h2>\n<p>أهلاً بك في درس HTML.</p>\n<p>تعلم البرمجة خطوة بخطوة.</p>',
-    css:'body { font-family: Arial; padding:20px; }',
-    js:'console.log("درس العناوين والفقرات");'
-  }
-},
-
-{
-  id:"c1",
-  course:"css",
-  title:"ما هي CSS؟",
-  description:"تعرف على لغة تنسيق وتصميم المواقع.",
-  content:`
-    <h2>ما هي CSS؟ 🎨</h2>
-    <p>
-      CSS اختصار لـ Cascading Style Sheets،
-      وهي لغة تنسيق صفحات الويب.
-    </p>
-
-    <h3>لماذا نستخدمها؟</h3>
-    <ul>
-      <li>تغيير ألوان النصوص والخلفيات.</li>
-      <li>تحديد أحجام الخطوط.</li>
-      <li>تنظيم العناصر والمسافات.</li>
-      <li>تصميم واجهات جذابة ومتجاوبة.</li>
-    </ul>
-
-    <h3>مثال</h3>
-    <pre>h1 {
-  color: teal;
-  font-size: 30px;
-}</pre>
-
-    <div class="tip">
-      💡 HTML تبني الهيكل، وCSS تضيف الشكل والتصميم.
-    </div>
-  `,
-  example:{
-    html:'<h1>أهلاً بك</h1>\n<p>هذا أول تصميم لي.</p>',
-    css:'body { background:#102038; text-align:center; padding:30px; }\nh1 { color:#55e2c5; }\np { color:white; font-size:20px; }',
-    js:'console.log("CSS");'
-  }
-},
-
-{
-  id:"c2",
-  course:"css",
-  title:"الألوان والخلفيات",
-  description:"تعلم التحكم في ألوان وتصميم العناصر.",
-  content:`
-    <h2>الألوان والخلفيات</h2>
-    <p>تسمح لنا CSS بتغيير ألوان العناصر والخلفيات.</p>
-
-    <h3>لون النص</h3>
-    <pre>p {
-  color: blue;
-}</pre>
-
-    <h3>لون الخلفية</h3>
-    <pre>body {
-  background-color: #eeeeee;
-}</pre>
-
-    <h3>حجم الخط</h3>
-    <pre>h1 {
-  font-size: 32px;
-}</pre>
-
-    <div class="tip">
-      💡 يمكنك استخدام أسماء الألوان أو قيم HEX مثل #55e2c5.
-    </div>
-  `,
-  example:{
-    html:'<h1>Sherbiny Code</h1>\n<p>التصميم ممتع!</p>',
-    css:'body { background:#09111f; text-align:center; padding:30px; }\nh1 { color:#55e2c5; }\np { color:white; }',
-    js:'console.log("Colors");'
-  }
-},
-
-{
-  id:"j1",
-  course:"js",
-  title:"مقدمة JavaScript",
-  description:"تعلم كيف تجعل موقعك تفاعلياً.",
-  content:`
-    <h2>ما هي JavaScript؟ ⚡</h2>
-    <p>
-      JavaScript لغة برمجة تضيف التفاعل والحركة
-      إلى صفحات الويب.
-    </p>
-
-    <h3>ماذا يمكن أن تفعل؟</h3>
-    <ul>
-      <li>التفاعل مع ضغط الأزرار.</li>
-      <li>تغيير محتوى الصفحة.</li>
-      <li>التحقق من البيانات.</li>
-      <li>إنشاء تطبيقات تفاعلية.</li>
-    </ul>
-
-    <h3>أول أمر</h3>
-    <pre>console.log("Hello World");</pre>
-
-    <h3>عرض رسالة</h3>
-    <pre>alert("مرحباً بك");</pre>
-
-    <div class="tip">
-      💡 افتح أدوات المطور في المتصفح لرؤية نتائج console.log.
-    </div>
-  `,
-  example:{
-    html:'<h1>تجربة JavaScript</h1>\n<button id="hello">اضغط هنا</button>\n<p id="result">ستظهر النتيجة هنا.</p>',
-    css:'body { font-family:Arial; text-align:center; padding:25px; }\nbutton { padding:12px; }',
-    js:'document.getElementById("hello").onclick = function(){\n  document.getElementById("result").textContent = "أهلاً بك في عالم JavaScript!";\n};'
-  }
-},
-
-{
-  id:"j2",
-  course:"js",
-  title:"المتغيرات",
-  description:"تعلم تخزين البيانات واستخدامها.",
-  content:`
-    <h2>المتغيرات في JavaScript</h2>
-    <p>
-      المتغير مكان نستخدمه لتخزين قيمة يمكن الرجوع إليها
-      أثناء تشغيل البرنامج.
-    </p>
-
-    <h3>let</h3>
-    <pre>let name = "Mostafa";
-name = "Ahmed";</pre>
-
-    <h3>const</h3>
-    <pre>const country = "Egypt";</pre>
-
-    <h3>مثال على الطباعة</h3>
-    <pre>let age = 16;
-console.log(age);</pre>
-
-    <div class="tip">
-      💡 استخدم let عندما تحتاج إلى إعادة إسناد قيمة،
-      وconst عندما لا تحتاج إلى ذلك.
-    </div>
-  `,
-  example:{
-    html:'<h1>المتغيرات</h1>\n<p id="result"></p>',
-    css:'body { font-family:Arial; text-align:center; padding:30px; }',
-    js:'let student = "Mostafa";\nlet subject = "Programming";\ndocument.getElementById("result").textContent = student + " يتعلم " + subject;'
-  }
-}
-
+const firebaseApp=initializeApp(cfg),auth=getAuth(firebaseApp),db=getDatabase(firebaseApp),googleProvider=new GoogleAuthProvider();
+const $=id=>document.getElementById(id);
+let mode="login",currentUser=null,completed=[],savedProjects=[],activeLessonId=null;
+const localKey=()=>currentUser?"sc_"+currentUser.uid:"sc_guest";
+const readLocal=()=>{try{return JSON.parse(localStorage.getItem(localKey())||"{}")}catch{return {}}};
+const writeLocal=value=>localStorage.setItem(localKey(),JSON.stringify(value));
+const setAuthMsg=t=>$("authmsg").textContent=t;
+function userPath(path){if(!currentUser)throw Error("يجب تسجيل الدخول");return "users/"+currentUser.uid+"/"+path}
+async function cloudRead(path){const s=await get(ref(db,userPath(path)));return s.exists()?s.val():null}
+async function cloudWrite(path,value){await set(ref(db,userPath(path)),value)}
+function updateConnection(){$("connection").textContent=navigator.onLine?"متصل بالإنترنت":"وضع عدم الاتصال";$("connection").style.color=navigator.onLine?"var(--m)":"#ffd27a"}
+window.addEventListener("online",()=>{updateConnection();syncLocalToCloud().catch(console.warn)});
+window.addEventListener("offline",updateConnection);updateConnection();
+
+const data=[
+{id:"h1",course:"html",title:"ما هي HTML؟",description:"مقدمة في لغة بناء صفحات الإنترنت.",content:`<h2>ما هي HTML؟ 🌐</h2><p>HTML اختصار لـ HyperText Markup Language، وتعني لغة ترميز النص التشعبي. هي اللغة الأساسية لبناء هيكل صفحات الإنترنت.</p><h3>لماذا نستخدم HTML؟</h3><ul><li>إنشاء صفحات المواقع.</li><li>إضافة النصوص والعناوين.</li><li>إضافة الصور والروابط.</li><li>إنشاء النماذج والأزرار.</li></ul><h3>مثال على عنصر HTML</h3><pre>&lt;p&gt;مرحباً بك في موقعي&lt;/p&gt;</pre><h3>أول صفحة HTML</h3><pre>&lt;!DOCTYPE html&gt;\n&lt;html lang="ar" dir="rtl"&gt;\n&lt;head&gt;\n &lt;meta charset="UTF-8"&gt;\n &lt;title&gt;موقعي الأول&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n &lt;h1&gt;مرحباً بالعالم&lt;/h1&gt;\n &lt;p&gt;أنا أتعلم HTML&lt;/p&gt;\n&lt;/body&gt;\n&lt;/html&gt;</pre><div class="tip">💡 HTML لغة ترميز لتنظيم المحتوى، وليست لغة برمجة تقليدية.</div>`,example:{html:"<h1>مرحباً بك في Sherbiny Code</h1>\n<p>أنا أتعلم تصميم المواقع.</p>\n<button onclick=\"alert('أحسنت!')\">اضغط هنا</button>",css:'body{font-family:Arial;text-align:center;padding:25px}h1{color:#087f72}',js:'console.log("Hello Sherbiny Code");'}},
+{id:"h2",course:"html",title:"العناوين والفقرات",description:"تعلم تنظيم النصوص داخل صفحات الويب.",content:`<h2>العناوين والفقرات</h2><p>تساعدنا العناوين والفقرات على تنظيم محتوى الموقع.</p><h3>العناوين</h3><p>توجد ستة مستويات للعناوين من h1 إلى h6.</p><pre>&lt;h1&gt;عنوان رئيسي&lt;/h1&gt;\n&lt;h2&gt;عنوان فرعي&lt;/h2&gt;\n&lt;h3&gt;عنوان أصغر&lt;/h3&gt;</pre><h3>الفقرات</h3><pre>&lt;p&gt;هذه فقرة داخل صفحة الويب.&lt;/p&gt;</pre><div class="tip">💡 استخدم h1 للعنوان الرئيسي، ونظّم العناوين الفرعية بمستويات مناسبة.</div>`,example:{html:'<h1>مدرستي</h1>\n<h2>قسم البرمجة</h2>\n<p>أهلاً بك في درس HTML.</p>',css:'body{font-family:Arial;padding:20px}',js:'console.log("Headings and paragraphs");'}},
+{id:"c1",course:"css",title:"ما هي CSS؟",description:"تعرف على لغة تنسيق وتصميم المواقع.",content:`<h2>ما هي CSS؟ 🎨</h2><p>CSS اختصار لـ Cascading Style Sheets، وهي لغة تنسيق صفحات الويب.</p><h3>لماذا نستخدمها؟</h3><ul><li>تغيير ألوان النصوص والخلفيات.</li><li>تحديد أحجام الخطوط.</li><li>تنظيم العناصر والمسافات.</li><li>تصميم واجهات متجاوبة.</li></ul><h3>مثال</h3><pre>h1 {\n color: teal;\n font-size: 30px;\n}</pre><div class="tip">💡 HTML تبني الهيكل، وCSS تضيف الشكل والتصميم.</div>`,example:{html:'<h1>أهلاً بك</h1>\n<p>هذا أول تصميم لي.</p>',css:'body{background:#102038;text-align:center;padding:30px}h1{color:#55e2c5}p{color:white;font-size:20px}',js:'console.log("CSS");'}},
+{id:"c2",course:"css",title:"الألوان والخلفيات",description:"تعلم التحكم في ألوان وتصميم العناصر.",content:`<h2>الألوان والخلفيات</h2><p>تسمح لنا CSS بتغيير ألوان العناصر والخلفيات.</p><h3>لون النص</h3><pre>p { color: blue; }</pre><h3>لون الخلفية</h3><pre>body { background-color: #eeeeee; }</pre><h3>حجم الخط</h3><pre>h1 { font-size: 32px; }</pre><div class="tip">💡 يمكنك استخدام أسماء الألوان أو قيم HEX مثل #55e2c5.</div>`,example:{html:'<h1>Sherbiny Code</h1>\n<p>التصميم ممتع!</p>',css:'body{background:#09111f;text-align:center;padding:30px}h1{color:#55e2c5}p{color:white}',js:'console.log("Colors");'}},
+{id:"j1",course:"js",title:"مقدمة JavaScript",description:"تعلم كيف تجعل موقعك تفاعلياً.",content:`<h2>ما هي JavaScript؟ ⚡</h2><p>JavaScript لغة برمجة تضيف التفاعل إلى صفحات الويب.</p><h3>ماذا يمكن أن تفعل؟</h3><ul><li>التفاعل مع ضغط الأزرار.</li><li>تغيير محتوى الصفحة.</li><li>التحقق من البيانات.</li><li>إنشاء تطبيقات تفاعلية.</li></ul><h3>أول أمر</h3><pre>console.log("Hello World");</pre><h3>عرض رسالة</h3><pre>alert("مرحباً بك");</pre><div class="tip">💡 جرّب الكود في المحرر وشاهد النتيجة.</div>`,example:{html:'<h1>تجربة JavaScript</h1>\n<button id="hello">اضغط هنا</button>\n<p id="result">ستظهر النتيجة هنا.</p>',css:'body{font-family:Arial;text-align:center;padding:25px}button{padding:12px}',js:'document.getElementById("hello").onclick=function(){document.getElementById("result").textContent="أهلاً بك في عالم JavaScript!"};'}},
+{id:"j2",course:"js",title:"المتغيرات",description:"تعلم تخزين البيانات واستخدامها.",content:`<h2>المتغيرات في JavaScript</h2><p>المتغير مكان نستخدمه لتخزين قيمة يمكن الرجوع إليها أثناء تشغيل البرنامج.</p><h3>let</h3><pre>let name = "Mostafa";\nname = "Ahmed";</pre><h3>const</h3><pre>const country = "Egypt";</pre><h3>مثال</h3><pre>let age = 16;\nconsole.log(age);</pre><div class="tip">💡 استخدم let عندما تحتاج لتغيير القيمة، وconst عندما لا تحتاج إلى إعادة إسنادها.</div>`,example:{html:'<h1>المتغيرات</h1>\n<p id="result"></p>',css:'body{font-family:Arial;text-align:center;padding:30px}',js:'let student="Mostafa";let subject="Programming";document.getElementById("result").textContent=student+" يتعلم "+subject;'}}
 ];
 
-// ======================================
-// 12. حساب التقدم
-// ======================================
-
-function drawProgress() {
-  $("progress").textContent =
-    completed.length + " من " + data.length + " دروس مكتملة";
+function drawProgress(){$("progress").textContent=completed.length+" من "+data.length+" دروس مكتملة";}
+function goPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+ document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ if(id==="projects")drawProjects();
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-
-// ======================================
-// 13. عرض الدروس
-// ======================================
-
-function drawLessons() {
-
-  $("lessons").innerHTML = "";
-
-  const courses = [
-    ["html","🌐 HTML"],
-    ["css","🎨 CSS"],
-    ["js","⚡ JavaScript"]
-  ];
-
-  courses.forEach(([course,name]) => {
-
-    const heading = document.createElement("h3");
-    heading.textContent = name;
-    $("lessons").append(heading);
-
-    data.filter(lesson => lesson.course === course)
-      .forEach(lesson => {
-
-        const row = document.createElement("div");
-        row.className = "lesson";
-
-        const label = document.createElement("span");
-        label.textContent = lesson.title +
-          (completed.includes(lesson.id) ? " ✓" : "");
-
-        const button = document.createElement("button");
-        button.textContent = "افتح الدرس";
-        button.onclick = () => openLesson(lesson.id);
-
-        row.append(label,button);
-        $("lessons").append(row);
-      });
+window.goPage=goPage;
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>goPage(b.dataset.page));
+function drawLessons(){
+ const host=$("lessons");host.innerHTML="";
+ [["html","🌐 HTML"],["css","🎨 CSS"],["js","⚡ JavaScript"]].forEach(([course,title])=>{
+  const h=document.createElement("h3");h.textContent=title;host.append(h);
+  data.filter(x=>x.course===course).forEach(lesson=>{
+   const row=document.createElement("div");row.className="lesson";
+   const label=document.createElement("span");label.textContent=lesson.title+(completed.includes(lesson.id)?" ✓":"");
+   const btn=document.createElement("button");btn.textContent="افتح الدرس";btn.onclick=()=>openLesson(lesson.id);
+   row.append(label,btn);host.append(row);
   });
+ });
+}
+function makeLessonDocument(html,css,js){
+ const safeJs=js.replace(/<\/script/gi,"<\\/script");
+ return '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><style>'+css+'</style><body>'+html+'<script>'+safeJs+'<\/script></body></html>';
+}
+function runLessonCode(){
+ $("lessonPreview").srcdoc=makeLessonDocument($("lessonHtml").value,$("lessonCss").value,$("lessonJs").value);
+}
+function openLesson(id){
+ const index=data.findIndex(x=>x.id===id);if(index<0)return;
+ const lesson=data[index];activeLessonId=id;
+ const local=readLocal();local.lastLesson=id;writeLocal(local);
+ $("lessonCourse").textContent=lesson.course.toUpperCase();
+ $("lessonbody").innerHTML="";
+ const content=document.createElement("div");content.className="lesson-content";
+ content.innerHTML=`<h2>${lesson.title}</h2><p class="muted">${lesson.description}</p>${lesson.content}
+ <div class="editor">
+ <div class="editorbox"><b>HTML</b><textarea id="lessonHtml" spellcheck="false"></textarea></div>
+ <div class="editorbox"><b>CSS</b><textarea id="lessonCss" spellcheck="false"></textarea></div>
+ <div class="editorbox"><b>JavaScript</b><textarea id="lessonJs" spellcheck="false"></textarea></div>
+ <div class="editorbox"><b>معاينة النتيجة</b><iframe id="lessonPreview" sandbox="allow-scripts" title="تجربة الدرس"></iframe></div></div>
+ <div class="lesson-actions"><button id="lessonRun">▶ تشغيل الكود</button><button class="alt" id="lessonReset">استعادة المثال</button><button id="lessonComplete">إكمال الدرس ✓</button><button class="alt" id="lessonNext">الدرس التالي ←</button></div><p id="lessonMessage" class="success"></p>`;
+ $("lessonbody").append(content);
+ $("lessonHtml").value=lesson.example.html;$("lessonCss").value=lesson.example.css;$("lessonJs").value=lesson.example.js;
+ $("lessonRun").onclick=runLessonCode;
+ $("lessonReset").onclick=()=>{$("lessonHtml").value=lesson.example.html;$("lessonCss").value=lesson.example.css;$("lessonJs").value=lesson.example.js;runLessonCode();};
+ $("lessonComplete").textContent=completed.includes(id)?"تم إكمال الدرس ✓":"إكمال الدرس ✓";
+ $("lessonComplete").disabled=completed.includes(id);
+ $("lessonComplete").onclick=async()=>{
+  if(!completed.includes(id))completed.push(id);
+  const local=readLocal();local.completed=completed;writeLocal(local);
+  drawProgress();drawLessons();$("lessonComplete").textContent="تم إكمال الدرس ✓";$("lessonComplete").disabled=true;
+  if(currentUser&&navigator.onLine){try{await cloudWrite("completed/"+id,true);$("lessonMessage").textContent="تم حفظ تقدمك على الجهاز والسحابة ✓";}catch{$("lessonMessage").textContent="تم الحفظ على الجهاز. ستتم المزامنة لاحقاً.";}}
+  else $("lessonMessage").textContent="تم حفظ تقدمك على الجهاز ✓";
+ };
+ $("lessonNext").onclick=()=>index+1<data.length?openLesson(data[index+1].id):$("lessonMessage").textContent="🎉 وصلت إلى نهاية الدروس المتاحة حالياً!";
+ goPage("lessonPage");runLessonCode();
+}
+$("backLessons").onclick=()=>goPage("learn");
+$("continueLesson").onclick=()=>{const id=readLocal().lastLesson;if(id)openLesson(id);else goPage("learn");};
+document.querySelectorAll("[data-course]").forEach(b=>b.onclick=()=>{goPage("learn");const first=data.find(x=>x.course===b.dataset.course);if(first)openLesson(first.id);});
 
-  if (activeLesson) {
-    const lesson = data.find(item => item.id === activeLesson.id);
-    if (lesson) openLesson(lesson.id);
-  }
+function editorCode(){return makeLessonDocument($("hc").value,$("cc").value,$("jc").value);}
+$("run").onclick=()=>$("preview").srcdoc=editorCode();
+$("sample").onclick=()=>{
+ $("hc").value='<h1>مشروعي الأول</h1><p>أنا أتعلم البرمجة.</p><button id="b">اضغط هنا</button>';
+ $("cc").value='body{text-align:center;font-family:Arial;padding:25px}h1{color:#087f72}button{padding:10px}';
+ $("jc").value='document.getElementById("b").onclick=()=>alert("أهلاً بالمبرمج!")';
+ $("preview").srcdoc=editorCode();
+};
+$("preview").srcdoc=editorCode();
+
+function drawProjects(){
+ $("saved").innerHTML="";
+ savedProjects.forEach(project=>{
+  const row=document.createElement("div");row.className="lesson";
+  const name=document.createElement("span");name.textContent=project.name||"مشروع بدون اسم";
+  const actions=document.createElement("div");
+  const open=document.createElement("button");open.textContent="فتح";open.onclick=()=>{
+   $("hc").value=project.html||project.code||"";$("cc").value=project.css||"";$("jc").value=project.js||"";$("preview").srcdoc=editorCode();goPage("editor");
+  };
+  const down=document.createElement("button");down.className="alt";down.textContent="تحميل";down.onclick=()=>downloadFile(project.html||project.code||"",project.name||"project");
+  actions.append(open,down);row.append(name,actions);$("saved").append(row);
+ });
+}
+function downloadFile(content,name){
+ const blob=new Blob([content],{type:"text/html;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=(name||"project")+".html";a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);
+}
+$("download").onclick=()=>downloadFile(editorCode(),$("pname").value.trim()||"my-project");
+$("save").onclick=async()=>{
+ const project={id:Date.now().toString(),name:$("pname").value.trim()||"مشروعي",html:$("hc").value,css:$("cc").value,js:$("jc").value,createdAt:Date.now()};
+ savedProjects.unshift(project);
+ const local=readLocal();local.projects=savedProjects;writeLocal(local);
+ $("pmsg").textContent="تم حفظ المشروع على هذا الجهاز ✓";
+ drawProjects();
+ if(currentUser&&navigator.onLine){try{await cloudWrite("projects/"+project.id,project);$("pmsg").textContent="تم الحفظ على الجهاز وحسابك ✓";}catch{$("pmsg").textContent="تم الحفظ محلياً، وتعذرت المزامنة حالياً.";}}
+};
+
+async function syncLocalToCloud(){
+ if(!currentUser||!navigator.onLine)return;
+ const local=readLocal();
+ if(local.completed){for(const id of local.completed){try{await cloudWrite("completed/"+id,true)}catch(e){console.warn(e)}}}
+ if(local.projects){for(const p of local.projects){if(p.id){try{await cloudWrite("projects/"+p.id,p)}catch(e){console.warn(e)}}}}
+}
+async function loadUserData(user){
+ const local=readLocal();
+ completed=Array.isArray(local.completed)?local.completed:[];
+ savedProjects=Array.isArray(local.projects)?local.projects:[];
+ if(navigator.onLine){
+  try{
+   const [cloudDone,cloudProjects]=await Promise.all([cloudRead("completed"),cloudRead("projects")]);
+   const cloudIds=Object.keys(cloudDone||{}).filter(k=>cloudDone[k]===true);
+   completed=[...new Set([...completed,...cloudIds])];
+   const map=new Map(savedProjects.map(p=>[p.id,p]));
+   Object.entries(cloudProjects||{}).forEach(([id,p])=>map.set(id,{id,...p}));
+   savedProjects=[...map.values()];
+   await cloudWrite("completed",Object.fromEntries(completed.map(id=>[id,true])));
+   const projectObj={};savedProjects.forEach(p=>{if(p.id)projectObj[p.id]=p;});
+   if(Object.keys(projectObj).length)await cloudWrite("projects",projectObj);
+  }catch(error){console.warn("Cloud sync unavailable",error);}
+ }
+ const latest=readLocal();latest.completed=completed;latest.projects=savedProjects;writeLocal(latest);
+ drawProgress();drawLessons();drawProjects();
+ $("lastLesson").textContent=latest.lastLesson?(data.find(x=>x.id===latest.lastLesson)?.title||"آخر درس"):"لم تفتح أي درس بعد.";
 }
 
-// ======================================
-// 14. فتح الدرس
-// ======================================
-
-function openLesson(id) {
-
-  const index = data.findIndex(item => item.id === id);
-  if (index < 0) return;
-
-  const lesson = data[index];
-  activeLesson = lesson;
-
-  const body = $("lessonbody");
-  body.innerHTML = "";
-
-  const content = document.createElement("div");
-  content.className = "lesson-content";
-
-  content.innerHTML = `
-    <span class="status">${lesson.course.toUpperCase()}</span>
-
-    <h2>${lesson.title}</h2>
-    <p class="muted">${lesson.description}</p>
-
-    ${lesson.content}
-
-    <div class="editor">
-
-      <div class="editorbox">
-        <b>HTML</b>
-        <textarea id="lessonHtml" spellcheck="false"></textarea>
-      </div>
-
-      <div class="editorbox">
-        <b>CSS</b>
-        <textarea id="lessonCss" spellcheck="false"></textarea>
-      </div>
-
-      <div class="editorbox">
-        <b>JavaScript</b>
-        <textarea id="lessonJs" spellcheck="false"></textarea>
-      </div>
-
-      <div class="editorbox">
-        <b>معاينة النتيجة</b>
-        <iframe id="lessonPreview"
-          sandbox="allow-scripts"
-          title="تجربة الدرس"></iframe>
-      </div>
-
-    </div>
-
-    <div class="lesson-actions">
-      <button id="lessonRun">▶ تشغيل الكود</button>
-      <button class="alt" id="lessonReset">استعادة المثال</button>
-      <button id="lessonComplete">إكمال الدرس ✓</button>
-      <button class="alt" id="lessonNext">الدرس التالي ←</button>
-    </div>
-
-    <p id="lessonMessage" class="success"></p>
-  `;
-
-  body.append(content);
-
-  $("lessonHtml").value = lesson.example.html;
-  $("lessonCss").value = lesson.example.css;
-  $("lessonJs").value = lesson.example.js;
-
-  $("lessonRun").onclick = runLessonCode;
-
-  $("lessonReset").onclick = () => {
-    $("lessonHtml").value = lesson.example.html;
-    $("lessonCss").value = lesson.example.css;
-    $("lessonJs").value = lesson.example.js;
-    runLessonCode();
-  };
-
-  $("lessonComplete").textContent =
-    completed.includes(lesson.id)
-      ? "تم إكمال الدرس ✓"
-      : "إكمال الدرس ✓";
-
-  $("lessonComplete").disabled = completed.includes(lesson.id);
-
-  $("lessonComplete").onclick = async () => {
-
-    try {
-
-      await writeData("completed/" + lesson.id,true);
-
-      if (!completed.includes(lesson.id)) {
-        completed.push(lesson.id);
-      }
-
-      drawProgress();
-      drawLessons();
-
-    } catch(error) {
-
-      console.error(error);
-
-      $("lessonMessage").textContent =
-        "تعذر حفظ تقدمك. حاول مرة أخرى.";
-    }
-  };
-
-  $("lessonNext").onclick = () => {
-
-    if (index + 1 < data.length) {
-      openLesson(data[index + 1].id);
-    } else {
-      $("lessonMessage").textContent =
-        "🎉 وصلت إلى نهاية الدروس المتاحة حالياً!";
-    }
-  };
-
-  runLessonCode();
-
-  body.scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
-}
-
-// ======================================
-// 15. تشغيل كود محرر الدرس
-// ======================================
-
-function runLessonCode() {
-
-  const html = $("lessonHtml").value;
-  const css = $("lessonCss").value;
-
-  const js = $("lessonJs").value.replace(
-    /<\/script/gi,
-    "<\\/script"
-  );
-
-  const result =
-    html +
-    "<style>" + css + "</style>" +
-    "<script>" + js + "<\/script>";
-
-  $("lessonPreview").srcdoc = result;
-}
-
-// ======================================
-// 16. فتح المسارات
-// ======================================
-
-document.querySelectorAll("[data-course]").forEach(button => {
-
-  button.onclick = () => {
-
-    goPage("learn");
-
-    const lesson = data.find(
-      item => item.course === button.dataset.course
-    );
-
-    if (lesson) openLesson(lesson.id);
-  };
+$("register").onclick=()=>{
+ mode=mode==="login"?"register":"login";
+ $("submit").textContent=mode==="register"?"إنشاء الحساب":"تسجيل الدخول";
+ $("register").textContent=mode==="register"?"العودة لتسجيل الدخول":"إنشاء حساب";
+};
+$("form").onsubmit=async e=>{
+ e.preventDefault();setAuthMsg("جارٍ تنفيذ العملية...");
+ try{
+  const email=$("email").value.trim(),password=$("pass").value;
+  if(mode==="register")await createUserWithEmailAndPassword(auth,email,password);
+  else await signInWithEmailAndPassword(auth,email,password);
+ }catch(error){
+  const errors={"auth/email-already-in-use":"هذا البريد مسجل بالفعل.","auth/invalid-credential":"البريد أو كلمة المرور غير صحيحة.","auth/weak-password":"كلمة المرور يجب أن تكون 6 أحرف على الأقل.","auth/invalid-email":"البريد الإلكتروني غير صحيح.","auth/network-request-failed":"تحقق من اتصال الإنترنت."};
+  setAuthMsg(errors[error.code]||"تعذر تسجيل الدخول: "+error.message);
+ }
+};
+$("google").onclick=async()=>{setAuthMsg("جارٍ تسجيل الدخول بجوجل...");try{await signInWithPopup(auth,googleProvider)}catch(error){setAuthMsg("تعذر الدخول بجوجل. تحقق من إعدادات Google في Firebase. "+error.message)}};
+$("reset").onclick=async()=>{
+ const email=$("email").value.trim();if(!email){setAuthMsg("اكتب البريد الإلكتروني أولاً.");return}
+ try{await sendPasswordResetEmail(auth,email);setAuthMsg("تم إرسال رابط استعادة كلمة المرور إلى بريدك.")}catch{setAuthMsg("تعذر إرسال الرابط. تحقق من البريد الإلكتروني.")}
+};
+$("logout").onclick=async()=>{await signOut(auth)};
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;
+ $("auth").classList.toggle("hidden",!!user);$("app").classList.toggle("hidden",!user);
+ if(!user){completed=[];savedProjects=[];$("progress").textContent="0 دروس مكتملة";return}
+ $("who").textContent=user.email||"مستخدم Sherbiny Code";setAuthMsg("");
+ await loadUserData(user);
 });
-
-// ======================================
-// 17. محرر الأكواد الرئيسي
-// ======================================
-
-function code() {
-
-  return (
-    $("hc").value +
-    "<style>" +
-    $("cc").value +
-    "</style>" +
-    "<script>" +
-    $("jc").value.replace(
-      /<\/script/gi,
-      "<\\/script"
-    ) +
-    "<\/script>"
-  );
-}
-
-$("run").onclick = () => {
-  $("preview").srcdoc = code();
-};
-
-// ======================================
-// 18. مثال جاهز
-// ======================================
-
-$("sample").onclick = () => {
-
-  $("hc").value =
-    "<h1>مشروعي الأول</h1>" +
-    "<p>أنا أتعلم البرمجة.</p>" +
-    "<button id='b'>اضغط هنا</button>";
-
-  $("cc").value =
-    "body{text-align:center;font-family:Arial;padding:25px}" +
-    "h1{color:#087f72}" +
-    "button{padding:10px}";
-
-  $("jc").value =
-    "document.getElementById('b').onclick=()=>alert('أهلاً بالمبرمج!')";
-
-  $("preview").srcdoc = code();
-};
-
-// ======================================
-// 19. عرض المشاريع
-// ======================================
-
-function drawProjects() {
-
-  $("saved").innerHTML = "";
-
-  savedProjects.forEach(project => {
-
-    const row = document.createElement("div");
-    row.className = "lesson";
-
-    const name = document.createElement("span");
-    name.textContent = project.name || "مشروع بدون اسم";
-
-    const actions = document.createElement("div");
-
-    const open = document.createElement("button");
-    open.textContent = "فتح";
-
-    open.onclick = () => {
-
-      $("hc").value = project.code || "";
-      $("cc").value = "";
-      $("jc").value = "";
-
-      $("preview").srcdoc = project.code || "";
-
-      goPage("editor");
-    };
-
-    const download = document.createElement("button");
-    download.textContent = "تحميل";
-    download.className = "alt";
-
-    download.onclick = () => {
-      dl(project.code || "",project.name || "project");
-    };
-
-    actions.append(open,download);
-    row.append(name,actions);
-    $("saved").append(row);
-  });
-}
-
-// ======================================
-// 20. حفظ المشروع على Firebase
-// ======================================
-
-$("save").onclick = async () => {
-
-  if (!currentUser) {
-    $("pmsg").textContent = "سجل الدخول أولاً.";
-    return;
-  }
-
-  const button = $("save");
-  button.disabled = true;
-  $("pmsg").textContent = "جارٍ حفظ المشروع...";
-
-  try {
-
-    const project = {
-      name:$("pname").value.trim() || "مشروعي",
-      code:code(),
-      createdAt:Date.now()
-    };
-
-    const id =
-      Date.now() + "_" +
-      Math.random().toString(36).slice(2,8);
-
-    await writeData("projects/" + id,project);
-
-    savedProjects.unshift({
-      id,
-      ...project
-    });
-
-    $("pmsg").textContent =
-      "تم حفظ المشروع في حسابك بنجاح ✓";
-
-    drawProjects();
-
-  } catch(error) {
-
-    console.error(error);
-
-    $("pmsg").textContent =
-      "تعذر الحفظ. تحقق من اتصالك بالإنترنت.";
-
-  } finally {
-
-    button.disabled = false;
-  }
-};
-
-// ======================================
-// 21. تحميل المشروع
-// ======================================
-
-function dl(content,name) {
-
-  const blob = new Blob(
-    [content],
-    {type:"text/html;charset=utf-8"}
-  );
-
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-
-  a.href = url;
-  a.download = (name || "project") + ".html";
-  a.click();
-
-  setTimeout(() => {
-    URL.revokeObjectURL(url);
-  },1000);
-}
-
-$("download").onclick = () => {
-
-  dl(
-    code(),
-    $("pname").value.trim() || "my-project"
-  );
-};
-
-// ======================================
-// 22. تشغيل أول معاينة
-// ======================================
-
-$("preview").srcdoc = code();
-
-// ======================================
-// 23. Service Worker
-// ======================================
-
-if ("serviceWorker" in navigator) {
-
-  window.addEventListener("load",() => {
-
-    navigator.serviceWorker
-      .register("./sw.js")
-      .catch(error => console.log(error));
-
-  });
-}
-
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("SW registration failed",err)));}
 </script>
 </body>
 </html>
