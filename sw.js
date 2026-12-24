@@ -1,10 +1,11 @@
-
-const CACHE_NAME = "sherbiny-code-v3";
+const CACHE_NAME = "sherbiny-code-v4";
 
 const APP_FILES = [
-  new URL("./", self.registration.scope).href,
-  new URL("./index.html", self.registration.scope).href,
-  new URL("./manifest.json", self.registration.scope).href
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", event => {
@@ -18,27 +19,20 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
-      .then(keys =>
-        Promise.all(
-          keys
-            .filter(key =>
-              key.startsWith("sherbiny-code-") &&
-              key !== CACHE_NAME
-            )
-            .map(key => caches.delete(key))
-        )
-      )
+      .then(keys => Promise.all(
+        keys
+          .filter(key => key.startsWith("sherbiny-code-") && key !== CACHE_NAME)
+          .map(key => caches.delete(key))
+      ))
       .then(() => self.clients.claim())
   );
 });
 
 self.addEventListener("fetch", event => {
   const request = event.request;
-
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-
   if (url.origin !== self.location.origin) return;
 
   if (request.mode === "navigate") {
@@ -47,16 +41,10 @@ self.addEventListener("fetch", event => {
         .then(response => {
           if (response.ok) {
             const copy = response.clone();
-
-            caches.open(CACHE_NAME)
-              .then(cache =>
-                cache.put(
-                  new URL("./index.html", self.registration.scope).href,
-                  copy
-                )
-              );
+            caches.open(CACHE_NAME).then(cache =>
+              cache.put(new URL("./index.html", self.registration.scope).href, copy)
+            );
           }
-
           return response;
         })
         .catch(async () => {
@@ -65,23 +53,22 @@ self.addEventListener("fetch", event => {
           ) || Response.error();
         })
     );
-
     return;
   }
 
   event.respondWith(
-    caches.match(request)
-      .then(async cached => {
-        if (cached) return cached;
-
+    caches.match(request).then(async cached => {
+      if (cached) return cached;
+      try {
         const response = await fetch(request);
-
         if (response.ok) {
           const cache = await caches.open(CACHE_NAME);
           await cache.put(request, response.clone());
         }
-
         return response;
-      })
+      } catch (error) {
+        return Response.error();
+      }
+    })
   );
 });
