@@ -4,12 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#09111f">
-<meta name="description" content="Sherbiny Code - منصة تعلم البرمجة ومحرر الأكواد">
+<meta name="description" content="Sherbiny Code - تعلم البرمجة وصناعة مواقع الويب">
 <title>Sherbiny Code</title>
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<link rel="apple-touch-icon" href="./icon-192.png">
-<meta name="application-name" content="Sherbiny Code">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
@@ -59,6 +56,8 @@ footer{text-align:center;color:var(--mut);padding:20px;border-top:1px solid var(
 .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .backrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .small{font-size:13px}
+.builder-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.builder textarea{width:100%;min-height:125px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#071321;color:#fff;font:14px/1.7 Cairo,sans-serif}.builder .wide{grid-column:1/-1}.builder-preview{width:100%;height:520px;background:white;border:1px solid var(--line);border-radius:12px}.builder-actions{display:flex;gap:8px;flex-wrap:wrap}.hint{border:1px dashed var(--line);border-radius:10px;padding:12px;color:var(--mut);font-size:13px}
+@media(max-width:700px){.builder-grid{grid-template-columns:1fr}.builder .wide{grid-column:auto}.builder-preview{height:420px}}
 @media(max-width:700px){.layout{grid-template-columns:1fr}.side{display:flex;overflow:auto;padding:8px}.side button{white-space:nowrap;width:auto}.grid{grid-template-columns:1fr}.editor{grid-template-columns:1fr}.lesson{align-items:flex-start}.logo{font-size:21px}}
 </style>
 </head>
@@ -90,6 +89,7 @@ footer{text-align:center;color:var(--mut);padding:20px;border-top:1px solid var(
     <aside class="card side">
       <button class="active" data-page="home">الرئيسية</button>
       <button data-page="learn">الدروس</button>
+      <button data-page="builder">بناء موقع</button>
       <button data-page="editor">محرر الأكواد</button>
       <button data-page="projects">مشاريعي</button>
     </aside>
@@ -113,6 +113,23 @@ footer{text-align:center;color:var(--mut);padding:20px;border-top:1px solid var(
       <section id="lessonPage" class="page card">
         <div class="backrow"><button class="alt" id="backLessons">← العودة للدروس</button><span class="status" id="lessonCourse"></span></div>
         <div id="lessonbody"></div>
+      </section>
+
+      <section id="builder" class="page card builder">
+        <h2>منشئ المواقع | Website Builder</h2>
+        <p class="muted">اكتب وصف موقعك، أو ابدأ من الصفر وعدّل الملفات بنفسك.</p>
+        <div class="hint">الإصدار الأول ينشئ مشروع ويب حقيقيًا من قوالب قابلة للتعديل ويعمل داخل المتصفح. توصيل نموذج ذكاء اصطناعي توليدي حقيقي سيكون عبر خادم آمن في مرحلة لاحقة.</div>
+        <label for="sitePrompt">صف الموقع الذي تريد إنشاءه</label>
+        <textarea id="sitePrompt" placeholder="مثال: أنشئ متجرًا إلكترونيًا لبيع الملابس، بألوان أنيقة، وفيه قسم للمنتجات وزر تواصل واتساب."></textarea>
+        <div class="builder-actions"><button id="generateSite">إنشاء الموقع من الوصف</button><button class="alt" id="blankSite">مشروع فارغ</button></div>
+        <p id="builderMsg" class="success" role="status"></p>
+        <div class="builder-grid">
+          <div class="editorbox"><b>index.html</b><textarea id="siteHtml" spellcheck="false"></textarea></div>
+          <div class="editorbox"><b>style.css</b><textarea id="siteCss" spellcheck="false"></textarea></div>
+          <div class="editorbox"><b>script.js</b><textarea id="siteJs" spellcheck="false"></textarea></div>
+          <div class="editorbox"><b>معاينة الموقع الحقيقي</b><iframe id="sitePreview" class="builder-preview" sandbox="allow-scripts" title="معاينة الموقع"></iframe></div>
+          <div class="wide builder-actions"><button id="previewSite">▶ تحديث المعاينة</button><button id="downloadSite">تنزيل ملفات الموقع ZIP</button><button class="alt" id="sendToEditor">فتح في محرر الأكواد</button></div>
+        </div>
       </section>
 
       <section id="editor" class="page card">
@@ -142,6 +159,7 @@ h1{color:#087f72}</textarea></div>
 </main>
 <footer>Sherbiny Code © 2026<p>منصة تعلم البرمجة وصناعة المستقبل</p></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,onAuthStateChanged,signOut,GoogleAuthProvider,signInWithPopup} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
@@ -252,6 +270,39 @@ $("sample").onclick=()=>{
 };
 $("preview").srcdoc=editorCode();
 
+// Website Builder: creates editable, multi-file website projects locally.
+const starterHtml='<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>موقعي الجديد</title>\n<link rel="stylesheet" href="style.css">\n</head>\n<body>\n<header class="top"><a class="brand" href="#home">موقعي</a><nav><a href="#home">الرئيسية</a><a href="#about">من نحن</a><a href="#contact">تواصل</a></nav></header>\n<main id="home"><section class="hero"><span class="tag">مرحباً بك</span><h1>ابدأ مشروعك من هنا</h1><p>هذا موقعك الجديد. عدّل النصوص والألوان كما تريد.</p><a class="cta" href="#contact">ابدأ الآن</a></section><section id="about" class="cards"><article><h2>تصميم مميز</h2><p>واجهة واضحة ومتجاوبة مع الهاتف.</p></article><article><h2>سهل التعديل</h2><p>عدّل ملفات HTML وCSS وJavaScript.</p></article><article><h2>مشروع حقيقي</h2><p>يمكنك تنزيل الملفات ونشرها على استضافة ويب.</p></article></section><section id="contact" class="contact"><h2>تواصل معنا</h2><p>أضف بريدك أو رابط التواصل الخاص بك هنا.</p><a class="cta" href="mailto:hello@example.com">راسلنا</a></section></main><footer>صُنع باستخدام Sherbiny Code</footer><script src="script.js"><\/script>\n</body>\n</html>';
+const starterCss='*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033;line-height:1.8}.top{display:flex;justify-content:space-between;align-items:center;padding:18px 7%;background:#101f38;color:white}.brand{font-size:22px;font-weight:bold;color:#55e2c5;text-decoration:none}nav{display:flex;gap:18px}nav a{color:white;text-decoration:none}.hero{text-align:center;padding:90px 20px;background:linear-gradient(135deg,#10233f,#176b68);color:white}.hero h1{font-size:clamp(32px,6vw,58px);margin:12px}.hero p{font-size:18px}.tag{color:#55e2c5}.cta{display:inline-block;background:#55e2c5;color:#09202a;padding:10px 22px;border-radius:9px;text-decoration:none;font-weight:bold}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:45px 7%}.cards article,.contact{background:white;padding:25px;border-radius:16px;box-shadow:0 8px 30px #17203312}.contact{text-align:center;margin:10px 7% 45px}footer{text-align:center;padding:22px;background:#101f38;color:white}@media(max-width:650px){.top{align-items:flex-start;gap:10px;flex-direction:column}nav{flex-wrap:wrap}.cards{grid-template-columns:1fr}.hero{padding:65px 18px}}';
+const starterJs='document.querySelectorAll("nav a").forEach(link=>link.addEventListener("click",()=>console.log("فتح القسم:",link.textContent)));';
+function makeSite(title,description,kind){
+ const safeTitle=String(title||'موقعي الجديد').replace(/[<>]/g,'').slice(0,70);
+ let cards=[['تصميم احترافي','واجهة جميلة تعمل على الهاتف والكمبيوتر.'],['خدماتنا','اعرض الخدمات أو المنتجات التي تقدمها.'],['تواصل معنا','أضف وسائل التواصل الخاصة بمشروعك.']];
+ if(kind==='store')cards=[['منتجاتنا','اعرض صور وأسعار منتجات متجرك هنا.'],['عروض مميزة','أضف أحدث العروض والتخفيضات.'],['اطلب الآن','أضف طريقة آمنة لاستقبال الطلبات.']];
+ if(kind==='portfolio')cards=[['نبذة عني','اكتب نبذة تعريفية عنك ومهاراتك.'],['أعمالي','اعرض نماذج من مشاريعك السابقة.'],['خبراتي','أضف خبراتك ومهاراتك.']];
+ if(kind==='restaurant')cards=[['قائمة الطعام','أضف الوجبات والمشروبات والأسعار.'],['منيو اليوم','اعرض الأصناف المتاحة اليوم.'],['الحجز','أضف بيانات التواصل والحجز.']];
+ if(kind==='education')cards=[['الدورات','اعرض الدورات التعليمية.'],['المعلمين','عرّف الطلاب بالمعلمين.'],['تواصل','أضف بيانات التواصل والاستفسارات.']];
+ const html='<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'+safeTitle+'</title>\n<link rel="stylesheet" href="style.css">\n</head>\n<body>\n<header class="top"><a class="brand" href="#home">'+safeTitle+'</a><nav><a href="#home">الرئيسية</a><a href="#sections">الأقسام</a><a href="#contact">تواصل</a></nav></header>\n<main id="home"><section class="hero"><span class="tag">مرحباً بك</span><h1>'+safeTitle+'</h1><p>'+String(description||'هذا موقعك الجديد.').replace(/[<>]/g,'').slice(0,220)+'</p><a class="cta" href="#sections">اكتشف المزيد</a></section><section id="sections" class="cards">'+cards.map(c=>'<article><h2>'+c[0]+'</h2><p>'+c[1]+'</p></article>').join('')+'</section><section id="contact" class="contact"><h2>تواصل معنا</h2><p>أضف بيانات التواصل الخاصة بك قبل النشر.</p><a class="cta" href="mailto:hello@example.com">راسلنا</a></section></main><footer>صُنع باستخدام Sherbiny Code</footer><script src="script.js"><\/script>\n</body>\n</html>';
+ return {html,css:starterCss,js:starterJs};
+}
+function buildPreview(){const h=$("siteHtml").value,c=$("siteCss").value,j=$("siteJs").value.replace(/<\/script/gi,'<\\/script');$("sitePreview").srcdoc=h.replace('</head>','<style>'+c+'</style></head>').replace('</body>','<script>'+j+'<\\/script></body>');}
+function setBuilderFiles(files){$("siteHtml").value=files.html;$("siteCss").value=files.css;$("siteJs").value=files.js;buildPreview();}
+$("blankSite").onclick=()=>{setBuilderFiles({html:starterHtml,css:starterCss,js:starterJs});$("builderMsg").textContent='تم فتح مشروع البداية. عدّل الملفات ثم حدّث المعاينة.';};
+$("generateSite").onclick=()=>{
+ const prompt=$("sitePrompt").value.trim();if(!prompt){$("builderMsg").textContent='اكتب وصف الموقع أولاً.';return;}
+ const kind=/متجر|بيع|منتج|ملابس|shop|store/i.test(prompt)?'store':/شخصي|سيرة|أعمالي|portfolio|cv/i.test(prompt)?'portfolio':/مطعم|كافيه|قهوة|restaurant|cafe/i.test(prompt)?'restaurant':/تعليم|مدرسة|دروس|كورسات|تعليمي|education/i.test(prompt)?'education':'general';
+ const title=(prompt.match(/(?:موقع|متجر|شركة|مطعم|مدرسة)\s+([^،,.!؟]+)/)||[])[1]||prompt.split(/[،,.!؟]/)[0];
+ setBuilderFiles(makeSite(title,prompt,kind));
+ $("builderMsg").textContent='تم إنشاء ملفات أولية قابلة للتعديل بناءً على وصفك. هذه نسخة مولّد قوالب محلي وليست اتصالاً بنموذج AI خارجي بعد.';
+};
+$("previewSite").onclick=buildPreview;
+$("sendToEditor").onclick=()=>{$("hc").value=$("siteHtml").value;$ ("cc").value=$("siteCss").value;$ ("jc").value=$("siteJs").value;$ ("preview").srcdoc=editorCode();goPage('editor');};
+$("downloadSite").onclick=async()=>{
+ if(typeof JSZip==='undefined'){ $("builderMsg").textContent='تعذر تحميل أداة ضغط الملفات. تحقق من الإنترنت ثم أعد المحاولة.';return; }
+ const zip=new JSZip();zip.file('index.html',$('siteHtml').value);zip.file('style.css',$('siteCss').value);zip.file('script.js',$('siteJs').value);zip.file('README.txt','Sherbiny Code website project\nOpen index.html in a browser.\nEdit style.css and script.js as needed.');
+ const blob=await zip.generateAsync({type:'blob'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='sherbiny-website.zip';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);$("builderMsg").textContent='تم تجهيز ملفات الموقع للتنزيل.';
+};
+setBuilderFiles({html:starterHtml,css:starterCss,js:starterJs});
+
 function drawProjects(){
  $("saved").innerHTML="";
  savedProjects.forEach(project=>{
@@ -336,19 +387,7 @@ onAuthStateChanged(auth,async user=>{
  $("who").textContent=user.email||"مستخدم Sherbiny Code";setAuthMsg("");
  await loadUserData(user);
 });
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", async () => {
-    try {
-      const registration = await navigator.serviceWorker.register("./sw.js", {
-        scope: "./"
-      });
-      registration.update().catch(() => {});
-      console.log("Sherbiny Code service worker ready:", registration.scope);
-    } catch (error) {
-      console.error("Sherbiny Code service worker registration failed:", error);
-    }
-  });
-}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("SW registration failed",err)));}
 </script>
 </body>
 </html>
