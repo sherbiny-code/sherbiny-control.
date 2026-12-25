@@ -122,13 +122,13 @@ footer{text-align:center;color:var(--mut);padding:20px;border-top:1px solid var(
         <label for="sitePrompt">صف الموقع الذي تريد إنشاءه</label>
         <textarea id="sitePrompt" placeholder="مثال: أنشئ متجرًا إلكترونيًا لبيع الملابس، بألوان أنيقة، وفيه قسم للمنتجات وزر تواصل واتساب."></textarea>
         <div class="builder-actions"><button id="generateSite">إنشاء الموقع من الوصف</button><button class="alt" id="blankSite">مشروع فارغ</button></div>
-        <p id="builderMsg" class="success" role="status"></p>
+        <p id="builderMsg" class="success" role="status"></p><p class="hint">حفظ المشروع يعمل داخل حسابك. النشر والإنشاء بالذكاء الاصطناعي يحتاجان خادمًا آمنًا؛ لن نعرض نجاحًا قبل توصيله واختباره.</p>
         <div class="builder-grid">
           <div class="editorbox"><b>index.html</b><textarea id="siteHtml" spellcheck="false"></textarea></div>
           <div class="editorbox"><b>style.css</b><textarea id="siteCss" spellcheck="false"></textarea></div>
           <div class="editorbox"><b>script.js</b><textarea id="siteJs" spellcheck="false"></textarea></div>
           <div class="editorbox"><b>معاينة الموقع الحقيقي</b><iframe id="sitePreview" class="builder-preview" sandbox="allow-scripts" title="معاينة الموقع"></iframe></div>
-          <div class="wide builder-actions"><button id="previewSite">▶ تحديث المعاينة</button><button id="downloadSite">تنزيل ملفات الموقع ZIP</button><button class="alt" id="sendToEditor">فتح في محرر الأكواد</button></div>
+          <div class="wide builder-actions"><button id="previewSite">▶ تحديث المعاينة</button><button id="saveWebsite">حفظ الموقع في مشاريعي</button><button id="downloadSite">تنزيل ملفات الموقع ZIP</button><button class="alt" id="publishSite">نشر الموقع</button><button class="alt" id="sendToEditor">فتح في محرر الأكواد</button></div>
         </div>
       </section>
 
@@ -178,6 +178,8 @@ const cfg={
 const firebaseApp=initializeApp(cfg),auth=getAuth(firebaseApp),db=getDatabase(firebaseApp),googleProvider=new GoogleAuthProvider();
 const $=id=>document.getElementById(id);
 let mode="login",currentUser=null,completed=[],savedProjects=[],activeLessonId=null;
+// Add the secure backend URL here only after deploying your own backend. Never put API secrets in this file.
+const BUILDER_API_BASE="";
 const localKey=()=>currentUser?"sc_"+currentUser.uid:"sc_guest";
 const readLocal=()=>{try{return JSON.parse(localStorage.getItem(localKey())||"{}")}catch{return {}}};
 const writeLocal=value=>localStorage.setItem(localKey(),JSON.stringify(value));
@@ -295,7 +297,25 @@ $("generateSite").onclick=()=>{
  $("builderMsg").textContent='تم إنشاء ملفات أولية قابلة للتعديل بناءً على وصفك. هذه نسخة مولّد قوالب محلي وليست اتصالاً بنموذج AI خارجي بعد.';
 };
 $("previewSite").onclick=buildPreview;
-$("sendToEditor").onclick=()=>{$("hc").value=$("siteHtml").value;$ ("cc").value=$("siteCss").value;$ ("jc").value=$("siteJs").value;$ ("preview").srcdoc=editorCode();goPage('editor');};
+$("saveWebsite").onclick=async()=>{
+ const project={id:Date.now().toString(),type:"website",name:(document.title||"Sherbiny Code")?((($("sitePrompt").value.trim().slice(0,45))||"موقعي الجديد")):"موقعي الجديد",description:$("sitePrompt").value.trim(),html:$("siteHtml").value,css:$("siteCss").value,js:$("siteJs").value,createdAt:Date.now()};
+ savedProjects=savedProjects.filter(p=>p.id!==project.id);savedProjects.unshift(project);
+ const local=readLocal();local.projects=savedProjects;writeLocal(local);
+ $("builderMsg").textContent="تم حفظ الموقع على هذا الجهاز ✓";drawProjects();
+ if(currentUser&&navigator.onLine){try{await cloudWrite("projects/"+project.id,project);$("builderMsg").textContent="تم حفظ الموقع في مشاريعي وعلى حسابك ✓";}catch{$("builderMsg").textContent="تم الحفظ على الجهاز، وتعذرت المزامنة السحابية الآن.";}}
+};
+$("publishSite").onclick=async()=>{
+ if(!BUILDER_API_BASE){$("builderMsg").textContent="النشر الحقيقي غير موصول بعد. يلزم إعداد خادم آمن وربطه بخدمة استضافة؛ لم يتم نشر أي موقع الآن.";return;}
+ const btn=$("publishSite");btn.disabled=true;$("builderMsg").textContent="جارٍ إرسال ملفات الموقع إلى خادم النشر...";
+ try{
+  const response=await fetch(BUILDER_API_BASE.replace(/\/$/,"")+"/publish",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({html:$("siteHtml").value,css:$("siteCss").value,js:$("siteJs").value,title:$("sitePrompt").value.trim()||"Sherbiny website"})});
+  const result=await response.json();if(!response.ok||!result.url)throw new Error(result.error||"لم يرجع خادم النشر رابطًا صالحًا.");
+  $("builderMsg").textContent="تم النشر بنجاح: "+result.url;
+  const link=document.createElement("a");link.href=result.url;link.target="_blank";link.rel="noopener";link.textContent="فتح الموقع المنشور";link.style.display="block";link.style.color="var(--m)";$("builderMsg").append(link);
+ }catch(error){$("builderMsg").textContent="فشل النشر: "+error.message;}
+ finally{btn.disabled=false;}
+};
+$("sendToEditor").onclick=()=>{$("hc").value=$("siteHtml").value;$("cc").value=$("siteCss").value;$("jc").value=$("siteJs").value;$("preview").srcdoc=editorCode();goPage('editor');};
 $("downloadSite").onclick=async()=>{
  if(typeof JSZip==='undefined'){ $("builderMsg").textContent='تعذر تحميل أداة ضغط الملفات. تحقق من الإنترنت ثم أعد المحاولة.';return; }
  const zip=new JSZip();zip.file('index.html',$('siteHtml').value);zip.file('style.css',$('siteCss').value);zip.file('script.js',$('siteJs').value);zip.file('README.txt','Sherbiny Code website project\nOpen index.html in a browser.\nEdit style.css and script.js as needed.');
@@ -307,9 +327,10 @@ function drawProjects(){
  $("saved").innerHTML="";
  savedProjects.forEach(project=>{
   const row=document.createElement("div");row.className="lesson";
-  const name=document.createElement("span");name.textContent=project.name||"مشروع بدون اسم";
+  const name=document.createElement("span");name.textContent=(project.type==="website"?"🌐 ":"")+ (project.name||"مشروع بدون اسم");
   const actions=document.createElement("div");
   const open=document.createElement("button");open.textContent="فتح";open.onclick=()=>{
+   if(project.type==="website"){setBuilderFiles({html:project.html||"",css:project.css||"",js:project.js||""});$("sitePrompt").value=project.description||"";goPage("builder");return;}
    $("hc").value=project.html||project.code||"";$("cc").value=project.css||"";$("jc").value=project.js||"";$("preview").srcdoc=editorCode();goPage("editor");
   };
   const down=document.createElement("button");down.className="alt";down.textContent="تحميل";down.onclick=()=>downloadFile(project.html||project.code||"",project.name||"project");
